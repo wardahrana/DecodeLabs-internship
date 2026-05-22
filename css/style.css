@@ -1,0 +1,636 @@
+/* ─── 1. DESIGN TOKENS & SYSTEM VARIABLES ─── */
+:root {
+    /* DecodeLabs Palette Constraints */
+    --bg-color: #F2F0EA;        /* Moonlit Grey: Pure Refinement Backdrop */
+    --primary-color: #A5956F;   /* Mocha Mousse: Stability Accent & Buttons */
+    --accent-color: #A0D4E0;    /* Ethereal Blue: Subtle Highlights */
+    --text-dark: #1E1C1A;       /* Ultra Deep Charcoal for high-end feel */
+    --text-muted: #575451;     /* Soft contrast body text */
+    --text-light: #F2F0EA;      /* Light contrast text for dark blocks */
+    --card-bg: #FFFFFF;         /* Crisp containers */
+    
+    /* Typography Constraints (Max 2 Font Families) */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+/* ─── 2. GLOBAL SYSTEM RESET ─── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Base Headings Styling */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--text-dark);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Common Section Intro Layout */
+.section-intro {
+    margin-bottom: 40px;
+}
+
+.section-tag {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* ─── 3. HEADER & NAVIGATION LAYOUT (Mobile-First) ─── */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5%;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.brand-logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+/* Mobile View Configuration for Navigation Links */
+.nav-links {
+    display: none; /* Hidden on mobile by default until JavaScript triggers */
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+/* ─── 4. SECTION A: HERO NARRATIVE (Mobile-First) ─── */
+.hero-section {
+    padding: 130px 5% 60px 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    min-height: 100vh;
+    justify-content: center;
+}
+
+.hero-sub {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.3rem, 6vw, 4.2rem); /* Fluid Typography */
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+}
+
+.hero-content p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 36px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Premium Button Architecture */
+.cta-btn {
+    display: inline-block;
+    padding: 16px 32px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+}
+
+.primary-btn {
+    background-color: var(--primary-color); /* Mocha Mousse */
+    color: #FFFFFF;
+    border: 1px solid var(--primary-color);
+}
+
+.primary-btn:hover {
+    background-color: var(--text-dark);
+    border-color: var(--text-dark);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.secondary-btn:hover {
+    border-color: var(--text-dark);
+    background-color: rgba(0,0,0,0.02);
+}
+
+/* Mobile Hero Gallery View (Vertical Stack) */
+.hero-gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.grid-item {
+    overflow: hidden;
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(15%); /* Muted luxury vibe */
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.grid-item:hover img {
+    transform: scale(1.03);
+    filter: grayscale(0%);
+}
+
+/* ─── 5. SECTION B: BRAND MANIFESTO STYLING ─── */
+.manifesto-section {
+    padding: 80px 5%;
+    background-color: rgba(165, 149, 111, 0.04); /* Light Mocha Tint */
+    border-top: 1px solid rgba(0,0,0,0.03);
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.manifesto-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.manifesto-text h2 {
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.manifesto-text p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 650px;
+}
+
+.manifesto-stats {
+    display: flex;
+    gap: 48px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* ─── 6. SECTION C: BESPOKE SERVICES LIST ─── */
+.services-section {
+    padding: 80px 5%;
+}
+
+.services-interactive-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.service-block {
+    background-color: var(--card-bg);
+    padding: 32px;
+    border-top: 2px solid transparent;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+}
+
+.service-block:hover {
+    border-top-color: var(--primary-color);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(165, 149, 111, 0.08);
+}
+
+.service-meta {
+    margin-bottom: 16px;
+}
+
+.service-index {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.service-block h3 {
+    font-size: 1.3rem;
+    text-transform: uppercase;
+}
+
+.service-block p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ─── 7. SECTION D: FEATURED PORTFOLIO GRID ─── */
+.portfolio-section {
+    padding: 80px 5%;
+}
+
+.portfolio-showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.project-img-wrapper {
+    overflow: hidden;
+    margin-bottom: 20px;
+    background-color: rgba(0,0,0,0.05);
+}
+
+.project-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.project-card:hover .project-img-wrapper img {
+    transform: scale(1.04);
+}
+
+.project-category {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.project-details h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* ─── 8. FOOTER LANDMARK STYLING ─── */
+.main-footer {
+    background-color: var(--text-dark); /* Dark Premium Architecture Background */
+    color: var(--text-light);
+    padding: 80px 5% 30px 5%;
+}
+
+.footer-top-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.footer-brand-column h3 {
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.footer-brand-column p {
+    opacity: 0.7;
+    max-width: 320px;
+    font-size: 0.95rem;
+}
+
+.footer-nav-column h4, .footer-contact-column h4 {
+    color: var(--primary-color); /* Mocha Mousse Headline contrast */
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.footer-nav-column ul {
+    list-style: none;
+}
+
+.footer-nav-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-nav-column a {
+    color: var(--text-light);
+    text-decoration: none;
+    opacity: 0.7;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+
+.footer-nav-column a:hover {
+    opacity: 1;
+    color: var(--accent-color); /* Ethereal Blue Highlight link on hover */
+    padding-left: 4px;
+}
+
+.footer-contact-column p {
+    opacity: 0.7;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.footer-contact-column .contact-email {
+    font-weight: 500;
+    opacity: 1;
+    color: var(--accent-color);
+    margin-bottom: 16px;
+}
+
+.footer-bottom-bar {
+    border-top: 1px solid rgba(242, 240, 234, 0.08);
+    padding-top: 30px;
+    text-align: center;
+}
+
+.footer-bottom-bar p {
+    font-size: 0.8rem;
+    opacity: 0.4;
+}
+
+/* ─── 9. DESKTOP BREAKPOINTS (Advanced Grid Alignment) ─── */
+@media screen and (min-width: 1024px) {
+    
+    /* Header Architecture */
+    .main-header {
+        padding: 32px 8%;
+    }
+    
+    .menu-toggle {
+        display: none; /* Hide toggle on desktop boards */
+    }
+    
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 40px;
+    }
+    
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-family: var(--font-heading);
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        transition: color 0.3s;
+    }
+    
+    .nav-links a:hover, .nav-links a.active {
+        color: var(--primary-color);
+    }
+    
+    /* Navigation bottom active line */
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -6px;
+        left: 0;
+        background-color: var(--primary-color);
+        transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after, .nav-links a.active::after {
+        width: 100%;
+    }
+
+    /* Hero Side-By-Side Advanced Split Layout */
+    .hero-section {
+        padding: 0 8%;
+        flex-direction: row;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .hero-content {
+        flex: 1.1;
+    }
+
+    /* The Luxury Dark Concept Asymmetric Image Layout Grid */
+    .hero-gallery-grid {
+        flex: 0.9;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 220px);
+        gap: 16px;
+    }
+
+    .item-large {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+    }
+
+    .item-small-top {
+        grid-column: 3 / 4;
+        grid-row: 1 / 2;
+    }
+
+    .item-small-bottom {
+        grid-column: 3 / 4;
+        grid-row: 2 / 3;
+    }
+
+    /* Brand Manifesto Horizontal Alignment */
+    .manifesto-section {
+        padding: 120px 8%;
+    }
+
+    .manifesto-wrapper {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 100px;
+    }
+
+    .manifesto-text {
+        flex: 1.4;
+    }
+
+    .manifesto-stats {
+        flex: 0.6;
+        justify-content: flex-end;
+        gap: 64px;
+    }
+
+    /* Interactive Services Grid Systems (3 Columns Row) */
+    .services-section {
+        padding: 120px 8%;
+    }
+
+    .services-interactive-grid {
+        flex-direction: row;
+        gap: 24px;
+    }
+
+    .service-block {
+        flex: 1;
+        padding: 40px 32px;
+    }
+
+    /* Featured Portfolio Bento Grid Layout Variations */
+    .portfolio-section {
+        padding: 120px 8%;
+    }
+
+    .portfolio-showcase-grid {
+        grid-template-columns: 1.2fr 0.8fr; /* Asymmetric balance layout */
+        gap: 48px;
+    }
+    
+    .architecture-card .project-img-wrapper {
+        height: 520px;
+    }
+    
+    .commercial-card .project-img-wrapper {
+        height: 400px;
+        margin-top: 60px; /* Offset to mimic premium visual breathing room */
+    }
+
+    /* Multi-Column Desktop Footer Alignment */
+    .main-footer {
+        padding: 100px 8% 40px 8%;
+    }
+
+    .footer-top-layout {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 40px;
+    }
+
+    .footer-brand-column {
+        flex: 1.5;
+    }
+
+    .footer-nav-column, .footer-contact-column {
+        flex: 1;
+    }
+}
+/* ─── 10. JAVASCRIPT UTILITY STATES (Dynamic Injecting) ─── */
+
+/* Mobile view menu open condition */
+@media screen and (max-width: 1023px) {
+    .nav-links.mobile-active {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: var(--text-dark); /* Dark premium background for dropdown */
+        padding: 40px 5%;
+        gap: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        border-bottom: 2px solid var(--primary-color);
+        z-index: 999;
+    }
+    
+    .nav-links.mobile-active a {
+        color: var(--text-light) !important;
+        font-family: var(--font-heading);
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+    }
+}
+
+/* Scroll state behavior for high fidelity header */
+.header-scrolled {
+    background-color: rgba(242, 240, 234, 0.95); /* Moonlit Grey with glassmorphism blur */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    position: fixed; /* Fixed position while rolling down */
+    padding: 16px 5% !important; /* Smooth padding shrink */
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media screen and (min-width: 1024px) {
+    .header-scrolled {
+        padding: 20px 8% !important;
+    }
+}
